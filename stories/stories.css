@@ -1,0 +1,11 @@
+.story { display: grid; grid-template-columns: 320px 1fr; gap: 32px; font: 16px/1.4 system-ui, sans-serif; color: #18181b; }
+.story label { display: block; font-weight: 600; }
+.story input:not([type='radio'], [type='checkbox']), .story select, .story textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 8px; font: inherit; font-weight: 400; border: 1px solid #a1a1aa; border-radius: 6px; }
+.story input[aria-invalid='true'], .story select[aria-invalid='true'], .story textarea[aria-invalid='true'] { border-color: #b91c1c; }
+.story fieldset { margin: 0; border: 1px solid #d4d4d8; border-radius: 6px; }
+.story legend { font-weight: 600; }
+.story .option { display: inline-block; margin-right: 16px; font-weight: 400; }
+.story .item { display: flex; gap: 8px; align-items: end; }
+.story .error { min-height: 20px; margin: 2px 0 8px; font-size: 14px; color: #b91c1c; }
+.story form > button, .story fieldset button { margin-right: 8px; padding: 8px 12px; font: inherit; }
+.story pre { margin: 0 0 12px; padding: 12px; overflow: auto; font-size: 13px; background: #f4f4f5; border-radius: 6px; }

@@ -1,0 +1,22 @@
+{
+  "name": "@developing-out-of-curiosity-ts/typed-form-angular",
+  "version": "0.0.1",
+  "description": "Prototype: Angular signals and a directive for typed forms, built on typed-form",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicolasmayorquinduran/typed-form-angular.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@developing-out-of-curiosity-ts/typed-form": "^0.1.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
+  }
+}

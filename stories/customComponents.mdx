@@ -1,0 +1,79 @@
+import { Canvas, Markdown, Meta, Source } from '@storybook/addon-docs/blocks';
+import * as Stories from './customComponents.stories';
+import rating from './examples/rating.ts?raw';
+import review from './examples/review.ts?raw';
+import list from './examples/dynamic-list.ts?raw';
+
+<Meta of={Stories} />
+
+# Your own components
+
+A component of your design system works with `[typedField]` when it has a **`ControlValueAccessor`**, the interface that it already needs for Angular's own forms. If it has one, start at step 2.
+
+1. [Give it a ControlValueAccessor](#1-give-it-a-controlvalueaccessor)
+2. [Choose the adapter by its value](#2-choose-the-adapter-by-its-value)
+3. [Use it in a form](#3-use-it-in-a-form)
+4. [Radios and lists](#4-radios-and-lists)
+5. [Rules to follow](#5-rules-to-follow)
+6. [Limitations](#6-limitations)
+
+## 1. Give it a ControlValueAccessor
+
+The component knows nothing about this library. The form uses these four methods:
+
+<Markdown>{`
+| Method | The form uses it to |
+|---|---|
+| \`writeValue(value)\` | give the component a value: the initial one, or one that the app changed |
+| \`registerOnChange(change)\` | know what the person chose. Call \`change(value)\` with it |
+| \`registerOnTouched(touched)\` | know that the person left. Until then, its error isn't shown |
+| \`setDisabledState(disabled)\` | disable it, when the app writes \`[disabled]\` next to \`[typedField]\` |
+`}</Markdown>
+
+<Source language="ts" code={rating} />
+
+## 2. Choose the adapter by its value
+
+Not by how the component looks. The adapter decides which rules the field accepts and the type of its value.
+
+<Markdown>{`
+| The value is | Adapter | \`type\` | When it's empty |
+|---|---|---|---|
+| a text, or a date such as \`"2026-05-04"\` | \`AngularInputAdapter\` | \`"text"\`, \`"date"\`… | \`""\` |
+| a number | \`AngularInputAdapter\` | \`"number"\` | \`NaN\` |
+| \`true\` or \`false\` | \`AngularInputAdapter\` | \`"checkbox"\` | \`false\` |
+| one option, also in a group that looks like radios | \`AngularSelectAdapter\` | \`"select-one"\` | \`""\` |
+| several options | \`AngularSelectAdapter\` | \`"select-multiple"\` | \`[]\` |
+`}</Markdown>
+
+## 3. Use it in a form
+
+Import `TypedField` and the component, and put `[typedField]` on it. When the form isn't valid, **Send** focuses the first element of the component that can take the focus.
+
+<Source language="ts" code={review} />
+
+<Canvas of={Stories.StarRating} sourceState="none" />
+
+## 4. Radios and lists
+
+An element that repeats uses `AngularFieldsetAdapter`, and says which one it is:
+
+- **Radios:** `[typedField]="fields.plan.option('pro')"`. The field has a single value.
+- **Lists:** `[typedField]="fields.guests.item(guest.key)"`. Each item has its own errors, and it can be a component too.
+
+<Source language="ts" code={list} />
+
+## 5. Rules to follow
+
+- **Create the adapter once, in the config.** Every form that uses it shares it.
+- **Use `[disabled]` next to `[typedField]`**, so the form knows it too.
+- **Call `touched` when the person leaves the component**, not when a menu opens. Otherwise its error appears before they choose.
+- **Track the items of a list by their `key`**, not by their position.
+
+## 6. Limitations
+
+- **The type of the value isn't checked.** `ControlValueAccessor` has no types, so a component that gives a text to a number's field does compile.
+- **Components made only for Signal Forms aren't supported yet**, those with `FormValueControl` and no `ControlValueAccessor`.
+- **The `type` of an adapter can't change.** An input can't go from `password` to `text` to show the password.
+- **Any value counts as an option.** With a component, the form doesn't check that it's one of yours.
+- **On the server, elements are rendered without their values**, until the page runs in the browser.

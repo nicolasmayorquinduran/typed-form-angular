@@ -1,0 +1,45 @@
+{
+  "name": "object-form-angular",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "build": "ng build typed-form-angular",
+    "test": "ng test",
+    "test:run": "ng test typed-form-angular --watch=false",
+    "storybook": "ng run typed-form-angular:storybook",
+    "build:storybook": "ng run typed-form-angular:build-storybook",
+    "typecheck:stories": "ngc -p .storybook/tsconfig.json --noEmit",
+    "release": "npm run test:run && npm run build && npm publish ./dist/typed-form-angular"
+  },
+  "private": true,
+  "packageManager": "npm@10.8.2",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@developing-out-of-curiosity-ts/typed-form": "^0.1.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^3.2.1",
+    "@angular-devkit/architect": "^0.2203.2",
+    "@angular-devkit/core": "^22.3.2",
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@angular/platform-browser": "^22.3.4",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/angular-vite": "^11.1.0",
+    "@types/node": "^22.20.8",
+    "jsdom": "^31.0.0",
+    "node": "^22.22.3",
+    "prettier": "^3.8.1",
+    "storybook": "^11.1.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.0.0"
+  },
+  "description": "Prototype: Angular signals and a directive for typed forms, built on typed-form"
+}
