@@ -11,7 +11,6 @@
     "typecheck:stories": "ngc -p .storybook/tsconfig.json --noEmit",
     "release": "npm run test:run && npm run build && npm publish ./dist/typed-form-angular"
   },
-  "private": true,
   "packageManager": "npm@10.8.2",
   "dependencies": {
     "@angular/common": "^22.3.0",
